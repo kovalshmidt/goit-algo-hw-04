@@ -58,19 +58,39 @@ def generate_random_list(number: int):
 
 
 def main():
-    sets = [100, 1_000, 10_000, 100_000, 1000_000]
+    sizes = [100, 1_000, 10_000]
 
-    for number in sets:
+    for number in sizes:
         print(f"Sorting timing for {number}")
+
         numbers = generate_random_list(number)
 
-        time_sorted_sort = timeit(lambda: sorted(numbers.copy()), number=1)
-        time_merge_sort = timeit(lambda: merge_sort(numbers.copy()), number=1)
-        time_insertion_sort = timeit(lambda: insertion_sort(numbers.copy()), number=1)
+        time_sorted_sort = timeit(
+            lambda: sorted(numbers.copy()),
+            number=3,
+        )
+        print(
+            "[sorted] execution time: "
+            f"{time_sorted_sort * 1000:.3f} ms"
+        )
 
-        print(f"[sorted] execution time: {time_sorted_sort*1000:.3f} ms")
-        print(f"[merge sort] execution time: {time_merge_sort*1000:.3f} ms")
-        print(f"[insertion sort] execution time: {time_insertion_sort*1000:.3f} ms\n")
+        time_merge_sort = timeit(
+            lambda: merge_sort(numbers.copy()),
+            number=3,
+        )
+        print(
+            "[merge sort] execution time: "
+            f"{time_merge_sort * 1000:.3f} ms"
+        )
+
+        time_insertion_sort = timeit(
+            lambda: insertion_sort(numbers.copy()),
+            number=3,
+        )
+        print(
+            "[insertion sort] execution time: "
+            f"{time_insertion_sort * 1000:.3f} ms\n"
+        )
 
 
 if __name__ == "__main__":
